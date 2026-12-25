@@ -1,15 +1,19 @@
 {
   "name": "home-planner",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "license": "PolyForm-Noncommercial-1.0.0",
-  "description": "Turn photos, floor plans and measurements of a home into a 3D model on your own computer, and try furniture layouts in it.",
   "author": {
-    "name": "Home Planner"
+    "name": "Home Planner",
+    "url": "https://github.com/stevenbruno/home-planner"
   },
+  "homepage": "https://github.com/stevenbruno/home-planner",
+  "repository": "https://github.com/stevenbruno/home-planner",
   "keywords": [
     "home",
     "floor plan",
     "furniture",
     "3d"
-  ]
+  ],
+  "description": "Turn photos, floor plans and measurements of a home into a 3D model on your own computer, and try furniture layouts in it.",
+  "displayName": "Home Planner"
 }

@@ -11,7 +11,7 @@
       "name": "home-planner",
       "source": "./plugins/home-planner",
       "description": "Turn photos, floor plans and measurements of a home into a 3D model on your own computer, and try furniture layouts in it.",
-      "version": "0.1.1"
+      "version": "0.1.2"
     }
   ]
 }
