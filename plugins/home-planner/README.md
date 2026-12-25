@@ -32,3 +32,7 @@ Start with "Set up my home in the planner" and add what you have. One real measu
 Only right-angled rooms can be drawn for now.
 
 In the repository, `GUIDE.md` describes everything the planner can do and `DEVELOPING.md` how to work on the code.
+
+## License
+
+[PolyForm Noncommercial 1.0.0](LICENSE): free to use, change and share for any noncommercial purpose. The parts made by others keep their own licenses, listed in `THIRD_PARTY.txt` in the plugin.

@@ -7,7 +7,7 @@ import path from 'node:path';
 import { build } from 'vite';
 
 const root = path.resolve(import.meta.dirname ?? path.dirname(new URL(import.meta.url).pathname), '..');
-const { version } = JSON.parse(await readFile(path.join(root, 'package.json'), 'utf8')) as { version: string };
+const { version, license } = JSON.parse(await readFile(path.join(root, 'package.json'), 'utf8')) as { version: string; license: string };
 const plugin = path.join(root, 'plugins', 'home-planner');
 await rm(plugin, { recursive: true, force: true });
 await mkdir(plugin, { recursive: true });
@@ -18,7 +18,7 @@ await bundle({
   define: { PLANNER_VERSION: JSON.stringify(version) }, minifySyntax: true, legalComments: 'none', logLevel: 'warning',
 });
 await cp(path.join(root, 'skills'), path.join(plugin, 'skills'), { recursive: true, filter: (f) => !path.basename(f).startsWith('.') });
-await cp(path.join(root, 'README.md'), path.join(plugin, 'README.md'));
+for (const file of ['README.md', 'LICENSE']) await cp(path.join(root, file), path.join(plugin, file));
 const licenses = await Promise.all(['three', '@fontsource-variable/instrument-sans'].map(async (name) =>
   `${name}\n\n${await readFile(path.join(root, 'node_modules', name, 'LICENSE'), 'utf8')}`));
 await writeFile(path.join(plugin, 'THIRD_PARTY.txt'), licenses.join(`\n${'-'.repeat(80)}\n\n`));
@@ -28,7 +28,7 @@ const json = async (file: string, value: unknown) => {
   await writeFile(file, JSON.stringify(value, null, 2) + '\n');
 };
 const about = {
-  name: 'home-planner', version,
+  name: 'home-planner', version, license,
   description: 'Turn photos, floor plans and measurements of a home into a 3D model on your own computer, and try furniture layouts in it.',
 };
 await json(path.join(plugin, '.claude-plugin', 'plugin.json'), { ...about, author: { name: 'Home Planner' }, keywords: ['home', 'floor plan', 'furniture', '3d'] });
