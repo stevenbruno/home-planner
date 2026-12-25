@@ -10,10 +10,10 @@ Then open <http://localhost:5181>. Node 18 or later. It opens the folder chosen 
 ## Releasing
 
 1. Raise `version` in `package.json`. People who have the plugin only get an update when it changes.
-2. Run `npm run build`. It writes `plugins/home-planner/` and `.claude-plugin/marketplace.json`, which are committed. Never edit those by hand.
+2. Run `npm run build`. It writes `plugins/home-planner/`, `.claude-plugin/marketplace.json` for Claude Code and `.agents/plugins/marketplace.json` for Codex, which are committed. Never edit those by hand.
 3. Commit and push.
 
-To try the plugin before that, run `/plugin marketplace add <path to this folder>` in Claude Code, then `/plugin install home-planner@home-planner`.
+To try the plugin before that, run `/plugin marketplace add <path to this folder>` in Claude Code, then `/plugin install home-planner@home-planner`. For Codex, run `codex plugin marketplace add <path to this folder>` and `codex plugin add home-planner@home-planner` in a terminal. The ChatGPT app for Mac has the `codex` program inside it, in `Contents/Resources/codex-cli/bin/`.
 
 This repository is meant to be public. Homes, photos and layouts belong in the folder with your homes, never here. List your name and address in `private-words.txt`, which git ignores, and the build stops when one of them, or any picture, turns up.
 

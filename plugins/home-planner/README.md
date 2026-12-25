@@ -12,12 +12,23 @@ What you give your agent in the chat, photos included, goes to the company that 
 
 ## Install
 
-In Claude Code, with `<source>` being the folder or GitHub repository that holds this plugin:
+`<source>` is the folder or GitHub repository that holds this plugin.
+
+In Claude Code:
 
 ```
 /plugin marketplace add <source>
 /plugin install home-planner@home-planner
 ```
+
+In Codex, run these in a terminal, then start a new chat:
+
+```
+codex plugin marketplace add <source>
+codex plugin add home-planner@home-planner
+```
+
+Codex asks before it runs the planner, because the planner works outside Codex's sandbox: it opens a page on your computer and saves to your folder.
 
 ## Use
 

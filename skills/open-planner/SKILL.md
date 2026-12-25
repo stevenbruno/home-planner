@@ -7,6 +7,8 @@ description: Open the home planner so the person can see their home in 3D and mo
 
 The planner is one program, `planner.mjs`. It sits two folders above this file, which is `${CLAUDE_PLUGIN_ROOT}/planner.mjs` in Claude. It needs Node 18 or later and nothing else.
 
+If your commands run in a sandbox, as in Codex, ask for permission to run `planner.mjs` outside it, every command included. Inside, `setup` and `start` fail with EPERM, and `status` says the planner is not running when it is. Writing in the person's folder may need permission too.
+
 1. Run `node <path>/planner.mjs status`.
 2. If it says no folder has been chosen, there is no home yet: use the `create-home` skill.
 3. Run `node <path>/planner.mjs start`. It prints the address, such as `http://localhost:4747`. It keeps running after this command ends, so do not run it in the background yourself. If it is already running, it only prints the address.

@@ -9,6 +9,8 @@ Turns a photo or a description into a 3D model in code, listed in the planner's 
 
 The program is `planner.mjs`, two folders above this file (`${CLAUDE_PLUGIN_ROOT}/planner.mjs` in Claude). Run `node <path>/planner.mjs status` for the person's folder. If none has been chosen, use the `create-home` skill first.
 
+If your commands run in a sandbox, as in Codex, ask for permission to run `planner.mjs` outside it, every command included. Inside, `setup` and `start` fail with EPERM, and `status` says the planner is not running when it is. Writing in the person's folder may need permission too.
+
 ## 1. Work out what to build
 
 - **From a photo:** name the parts before writing code: frame, legs, cushions, hardware, and how they join. Note what makes this piece recognizable, its proportions and its colors. Decide what the hidden sides must look like.

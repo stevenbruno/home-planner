@@ -37932,7 +37932,7 @@ async function chooseFolder(folder) {
 }
 
 // server/cli.ts
-var self2 = fileURLToPath(import.meta.url), app = path5.join(path5.dirname(self2), "app"), running = path5.join(settingsDirectory, "running.json"), FIRST_PORT = 4747, version = "0.1.0", TYPES2 = {
+var self2 = fileURLToPath(import.meta.url), app = path5.join(path5.dirname(self2), "app"), running = path5.join(settingsDirectory, "running.json"), FIRST_PORT = 4747, version = "0.1.1", TYPES2 = {
   ".html": "text/html; charset=utf-8",
   ".js": "text/javascript",
   ".css": "text/css",

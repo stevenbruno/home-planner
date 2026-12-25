@@ -32,10 +32,25 @@ const about = {
   description: 'Turn photos, floor plans and measurements of a home into a 3D model on your own computer, and try furniture layouts in it.',
 };
 await json(path.join(plugin, '.claude-plugin', 'plugin.json'), { ...about, author: { name: 'Home Planner' }, keywords: ['home', 'floor plan', 'furniture', '3d'] });
-await json(path.join(plugin, '.codex-plugin', 'plugin.json'), { ...about, skills: './skills/' });
+await json(path.join(plugin, '.codex-plugin', 'plugin.json'), {
+  ...about, author: { name: 'Home Planner' }, keywords: ['home', 'floor plan', 'furniture', '3d'], skills: './skills/',
+  interface: {
+    displayName: 'Home Planner', shortDescription: 'Your home in 3D, to try furniture layouts in', longDescription: about.description,
+    developerName: 'Home Planner', category: 'Productivity', capabilities: ['Interactive', 'Write'],
+    defaultPrompt: ['Set up my home in the planner', 'Add this piece of furniture from a photo', 'Open my home planner'],
+  },
+});
 await json(path.join(root, '.claude-plugin', 'marketplace.json'), {
   name: 'home-planner', owner: { name: 'Home Planner' }, metadata: { description: about.description },
   plugins: [{ name: about.name, source: './plugins/home-planner', description: about.description, version }],
+});
+// Codex reads its own list. The skills beside it in .agents are links for working in this repository.
+await json(path.join(root, '.agents', 'plugins', 'marketplace.json'), {
+  name: 'home-planner', interface: { displayName: 'Home Planner' },
+  plugins: [{
+    name: about.name, source: { source: 'local', path: './plugins/home-planner' },
+    policy: { installation: 'AVAILABLE', authentication: 'ON_INSTALL' }, category: 'Productivity',
+  }],
 });
 
 // This repository goes to other people, so nothing from anyone's own home may slip in. private-words.txt is not in git. It lists

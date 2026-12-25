@@ -1,0 +1,20 @@
+{
+  "name": "home-planner",
+  "interface": {
+    "displayName": "Home Planner"
+  },
+  "plugins": [
+    {
+      "name": "home-planner",
+      "source": {
+        "source": "local",
+        "path": "./plugins/home-planner"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Productivity"
+    }
+  ]
+}

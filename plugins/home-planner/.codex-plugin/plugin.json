@@ -1,7 +1,32 @@
 {
   "name": "home-planner",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "license": "PolyForm-Noncommercial-1.0.0",
   "description": "Turn photos, floor plans and measurements of a home into a 3D model on your own computer, and try furniture layouts in it.",
-  "skills": "./skills/"
+  "author": {
+    "name": "Home Planner"
+  },
+  "keywords": [
+    "home",
+    "floor plan",
+    "furniture",
+    "3d"
+  ],
+  "skills": "./skills/",
+  "interface": {
+    "displayName": "Home Planner",
+    "shortDescription": "Your home in 3D, to try furniture layouts in",
+    "longDescription": "Turn photos, floor plans and measurements of a home into a 3D model on your own computer, and try furniture layouts in it.",
+    "developerName": "Home Planner",
+    "category": "Productivity",
+    "capabilities": [
+      "Interactive",
+      "Write"
+    ],
+    "defaultPrompt": [
+      "Set up my home in the planner",
+      "Add this piece of furniture from a photo",
+      "Open my home planner"
+    ]
+  }
 }
