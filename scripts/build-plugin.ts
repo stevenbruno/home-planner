@@ -42,7 +42,7 @@ await json(path.join(root, '.claude-plugin', 'marketplace.json'), {
 // what to look for, one per line: your name, your address.
 const own = await readFile(path.join(root, 'private-words.txt'), 'utf8').catch(() => '');
 const words = [...own.split('\n').map((w) => w.trim().toLowerCase()).filter(Boolean), '/' + 'users/', '@' + 'gmail.com'];
-const SKIP = new Set(['node_modules', '.git', 'dist', 'private-words.txt']);
+const SKIP = new Set(['node_modules', '.git', 'dist', 'private-words.txt', 'CLAUDE.local.md']);
 const walk = async (folder: string): Promise<string[]> => (await Promise.all((await readdir(folder, { withFileTypes: true }))
   .filter((f) => !SKIP.has(f.name) && !f.isSymbolicLink())
   .map((f) => (f.isDirectory() ? walk(path.join(folder, f.name)) : [path.join(folder, f.name)])))).flat();
