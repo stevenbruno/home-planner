@@ -1,0 +1,14 @@
+{
+  "name": "home-planner",
+  "version": "0.1.0",
+  "description": "Turn photos, floor plans and measurements of a home into a 3D model on your own computer, and try furniture layouts in it.",
+  "author": {
+    "name": "Home Planner"
+  },
+  "keywords": [
+    "home",
+    "floor plan",
+    "furniture",
+    "3d"
+  ]
+}

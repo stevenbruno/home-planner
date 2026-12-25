@@ -1,0 +1,17 @@
+{
+  "name": "home-planner",
+  "owner": {
+    "name": "Home Planner"
+  },
+  "metadata": {
+    "description": "Turn photos, floor plans and measurements of a home into a 3D model on your own computer, and try furniture layouts in it."
+  },
+  "plugins": [
+    {
+      "name": "home-planner",
+      "source": "./plugins/home-planner",
+      "description": "Turn photos, floor plans and measurements of a home into a 3D model on your own computer, and try furniture layouts in it.",
+      "version": "0.1.0"
+    }
+  ]
+}
