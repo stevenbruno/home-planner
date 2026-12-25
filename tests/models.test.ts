@@ -7,7 +7,7 @@ import { clear } from '../src/scene/primitives';
 
 for (const type of ['mirror', 'sofa', 'bed', 'tv', 'safari', 'woodbench', 'shoebench', 'archmirror', 'counterstool', 'olive', 'lounge', 'pouf',
   'recordconsole', 'turntable', 'recordledge', 'walltv', 'cornershelf', 'catcabinet',
-  'boxbed', 'desklibrary', 'librarycase', 'lantern', 'paperlamp', 'winerack', 'pebble', 'drape', 'banquette', 'railchair', 'amp', 'slatscreen', 'gallery', 'walllibrary', 'halflibrary', 'readingnook', 'wallpanel',
+  'boxbed', 'desklibrary', 'librarycase', 'lantern', 'paperlamp', 'marble-lamp', 'winerack', 'pebble', 'drape', 'banquette', 'railchair', 'amp', 'slatscreen', 'gallery', 'walllibrary', 'halflibrary', 'readingnook', 'wallpanel',
   'hoya', 'fern', 'calathea', 'peperomia', 'palm', 'librarybench', 'sledchair', 'sledottoman', 'moneytree', 'pedestal']) {
   test(`${type} geometry respects its floor footprint after resizing`, () => {
     const item = newItem(type, 0, 0);

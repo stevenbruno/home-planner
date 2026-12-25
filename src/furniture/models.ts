@@ -18,6 +18,7 @@ import { recordConsole, recordLedge, turntable, wallTelevision } from './music';
 import { catCabinet, cornerShelf, halfLibrary, libraryCase, wallLibrary } from './library';
 import { basket, figTree, loungeChair, pothos, pouf, sconce, throwBlanket } from './cozy';
 import { boxBed, deskLibrary, drape, lantern, paperLamp, pebbleTable, slatScreen } from './alcove';
+import { domeLamp } from './domelamp';
 import { pedestalTable } from './pedestal';
 import { banquette, columnTable, guitarAmp, railChair } from './dining';
 import { galleryWall, wallPanel } from './walls';
@@ -448,6 +449,7 @@ const MODELS: Record<string, Model> = {
   desklibrary: deskLibrary,
   lantern,
   paperlamp: paperLamp,
+  'marble-lamp': domeLamp,
   winerack: wineRack,
   gallery: galleryWall,
   wallpanel: wallPanel,

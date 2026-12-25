@@ -3,7 +3,7 @@ const kinds: [RegExp, string][] = [
   [/shoe.*(bench|cubb)|bench.*(cubb|shoe)/, 'shoebench'], [/(library|bookcase|bookshelf|velvet) bench|bench.*(bookcase|cushion)/, 'librarybench'],
   [/(hook|peg)s? (rail|rack)|coat hooks/, 'hookrail'],
   [/arch(ed)?\b.*mirror/, 'archmirror'], [/olive (branch|tree|plant)/, 'olive'], [/(jute|sisal)/, 'jute'],
-  [/(paper|lantern)\b.*lamp|lamp.*\b(paper|lantern)/, 'paperlamp'], [/(table|desk|bedside|nightstand) (lamp|light)/, 'tablelamp'],
+  [/(paper|lantern)\b.*lamp|lamp.*\b(paper|lantern)/, 'paperlamp'], [/(marble|dome|mushroom|amber)\b.*lamp/, 'marble-lamp'], [/(table|desk|bedside|nightstand) (lamp|light)/, 'tablelamp'],
   [/\bwine\b/, 'winerack'],
   [/(pedestal|martini|drinks?|brass (side|end|accent)) table/, 'pedestal'],
   [/coffee table|cocktail table/, 'coffee'], [/bedside table|nightstand|night stand/, 'night'], [/side table|end table/, 'side'],

@@ -46,6 +46,7 @@ export const CATALOG: Record<string, CatalogEntry> = {
   pedestal: e('Brass pedestal table', 13, 13, 24, '#b08d4c'),
   cubby: e('Five-cubby oak bookcase', 35, 12, 25, '#e3ac77'),
   paperlamp: e('Paper table lamp', 13, 13, 12.5, '#8a4f2c'),
+  'marble-lamp': { ...e('Marble dome lamp', 9.5, 9.5, 12, '#eb9a1c'), bulb: { height: 0.78, strength: 0.6 } },
   winerack: e('Oak wine rack', 16.75, 12.5, 15, '#c39661'),
   lamp: e('Floor lamp', 12, 12, 60, '#e2ab58'),
   tablelamp: e('Table lamp', 10, 10, 18, '#4f6b73'),
@@ -169,7 +170,7 @@ const FLAT_TOPS = new Set(['cubby', 'shelf', 'lowshelf', 'halflibrary', 'recordc
 /** Pieces with a flat top to put things on. */
 export const holdsThings = (i: Pick<Item, 'type'>) => FLAT_TOPS.has(i.type);
 
-const SMALL = new Set(['bookpile', 'tablelamp', 'paperlamp', 'winerack', 'pothos', 'plant', 'fern', 'calathea', 'peperomia', 'palm', 'olive', 'turntable']);
+const SMALL = new Set(['bookpile', 'tablelamp', 'paperlamp', 'marble-lamp', 'winerack', 'pothos', 'plant', 'fern', 'calathea', 'peperomia', 'palm', 'olive', 'turntable']);
 
 /** Small pieces that go on top of furniture as readily as on the floor. */
 export const isSmall = (i: Pick<Item, 'type'>) => SMALL.has(i.type);

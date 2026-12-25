@@ -77,6 +77,7 @@ Written by `npm run catalog`. Sizes are in inches and can be changed for each pi
 | Type | Name | Width × depth × height | Color | |
 |---|---|---|---|---|
 | `paperlamp` | Paper table lamp | 13 × 13 × 12.5 | `#8a4f2c` |  |
+| `marble-lamp` | Marble dome lamp | 9.5 × 9.5 × 12 | `#eb9a1c` |  |
 | `lamp` | Floor lamp | 12 × 12 × 60 | `#e2ab58` |  |
 | `tablelamp` | Table lamp | 10 × 10 × 18 | `#4f6b73` |  |
 | `sconce` | Bedside wall light | 6 × 9 × 12 | `#b8924f` | role mounted, hangs at 46 |

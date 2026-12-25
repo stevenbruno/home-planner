@@ -10,7 +10,7 @@ export const CATEGORIES: Record<string, string[]> = {
   Beds: ['bed', 'boxbed'],
   Storage: ['cubby', 'shelf', 'lowshelf', 'librarycase', 'walllibrary', 'halflibrary', 'cornershelf', 'wallshelf', 'openshelf',
     'plantshelf', 'boxshelf', 'dresser', 'rack', 'hookrail', 'winerack', 'basket', 'catcabinet'],
-  Lighting: ['lamp', 'tablelamp', 'paperlamp', 'sconce', 'lantern'],
+  Lighting: ['lamp', 'tablelamp', 'paperlamp', 'marble-lamp', 'sconce', 'lantern'],
   Textiles: ['rug', 'vintage', 'striped', 'jute', 'pillow', 'throw', 'drape'],
   Walls: ['picture', 'gallery', 'mirror',
     'archmirror', 'wallpanel', 'slatscreen'],

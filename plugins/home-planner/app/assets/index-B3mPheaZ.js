@@ -24816,11 +24816,11 @@ class LightShadow {
    *
    * @param {Light} light - The light for which the shadow is being rendered.
    */
-  updateMatrices(light) {
+  updateMatrices(light2) {
     const shadowCamera = this.camera;
-    _lightPositionWorld$1.setFromMatrixPosition(light.matrixWorld);
+    _lightPositionWorld$1.setFromMatrixPosition(light2.matrixWorld);
     shadowCamera.position.copy(_lightPositionWorld$1);
-    _lookTarget$1.setFromMatrixPosition(light.target.matrixWorld);
+    _lookTarget$1.setFromMatrixPosition(light2.target.matrixWorld);
     shadowCamera.lookAt(_lookTarget$1);
     shadowCamera.updateMatrixWorld();
     this._updateMatrix(shadowCamera, this.matrix, this._frustum);
@@ -25269,18 +25269,18 @@ class SpotLightShadow extends LightShadow {
     this.focus = 1;
     this.aspect = 1;
   }
-  updateMatrices(light) {
+  updateMatrices(light2) {
     const camera = this.camera;
-    const fov2 = RAD2DEG * 2 * light.angle * this.focus;
+    const fov2 = RAD2DEG * 2 * light2.angle * this.focus;
     const aspect2 = this.mapSize.width / this.mapSize.height * this.aspect;
-    const far = light.distance || camera.far;
+    const far = light2.distance || camera.far;
     if (fov2 !== camera.fov || aspect2 !== camera.aspect || far !== camera.far) {
       camera.fov = fov2;
       camera.aspect = aspect2;
       camera.far = far;
       camera.updateProjectionMatrix();
     }
-    super.updateMatrices(light);
+    super.updateMatrices(light2);
   }
   copy(source) {
     super.copy(source);
@@ -31014,9 +31014,9 @@ class SpotLightHelper extends Object3D {
    * @param {number|Color|string} [color] - The helper's color. If not set, the helper will take
    * the color of the light.
    */
-  constructor(light, color) {
+  constructor(light2, color) {
     super();
-    this.light = light;
+    this.light = light2;
     this.matrixAutoUpdate = false;
     this.color = color;
     this.type = "SpotLightHelper";
@@ -31210,11 +31210,11 @@ class PointLightHelper extends Mesh {
    * @param {number|Color|string} [color] - The helper's color. If not set, the helper will take
    * the color of the light.
    */
-  constructor(light, sphereSize, color) {
+  constructor(light2, sphereSize, color) {
     const geometry = new SphereGeometry(sphereSize, 4, 2);
     const material2 = new MeshBasicMaterial({ wireframe: true, fog: false, toneMapped: false });
     super(geometry, material2);
-    this.light = light;
+    this.light = light2;
     this.color = color;
     this.type = "PointLightHelper";
     this.matrix = this.light.matrixWorld;
@@ -31256,10 +31256,10 @@ class HemisphereLightHelper extends Object3D {
    * @param {number|Color|string} [color] - The helper's color. If not set, the helper will take
    * the color of the light.
    */
-  constructor(light, size, color) {
+  constructor(light2, size, color) {
     super();
-    this.light = light;
-    this.matrix = light.matrixWorld;
+    this.light = light2;
+    this.matrix = light2.matrixWorld;
     this.matrixAutoUpdate = false;
     this.color = color;
     this.type = "HemisphereLightHelper";
@@ -31424,10 +31424,10 @@ class DirectionalLightHelper extends Object3D {
    * @param {number|Color|string} [color] - The helper's color. If not set, the helper will take
    * the color of the light.
    */
-  constructor(light, size, color) {
+  constructor(light2, size, color) {
     super();
-    this.light = light;
-    this.matrix = light.matrixWorld;
+    this.light = light2;
+    this.matrix = light2.matrixWorld;
     this.matrixAutoUpdate = false;
     this.color = color;
     this.type = "DirectionalLightHelper";
@@ -37883,12 +37883,12 @@ function WebGLRenderLists() {
 function UniformsCache() {
   const lights = {};
   return {
-    get: function(light) {
-      if (lights[light.id] !== void 0) {
-        return lights[light.id];
+    get: function(light2) {
+      if (lights[light2.id] !== void 0) {
+        return lights[light2.id];
       }
       let uniforms;
-      switch (light.type) {
+      switch (light2.type) {
         case "SunLight":
         case "DirectionalLight":
           uniforms = {
@@ -37931,7 +37931,7 @@ function UniformsCache() {
           };
           break;
       }
-      lights[light.id] = uniforms;
+      lights[light2.id] = uniforms;
       return uniforms;
     }
   };
@@ -37939,12 +37939,12 @@ function UniformsCache() {
 function ShadowUniformsCache() {
   const lights = {};
   return {
-    get: function(light) {
-      if (lights[light.id] !== void 0) {
-        return lights[light.id];
+    get: function(light2) {
+      if (lights[light2.id] !== void 0) {
+        return lights[light2.id];
       }
       let uniforms;
-      switch (light.type) {
+      switch (light2.type) {
         case "SunLight":
         case "DirectionalLight":
           uniforms = {
@@ -37976,7 +37976,7 @@ function ShadowUniformsCache() {
           };
           break;
       }
-      lights[light.id] = uniforms;
+      lights[light2.id] = uniforms;
       return uniforms;
     }
   };
@@ -38048,28 +38048,28 @@ function WebGLLights(extensions) {
     let numSpotShadowsWithMaps = 0;
     lights.sort(shadowCastingAndTexturingLightsFirst);
     for (let i = 0, l = lights.length; i < l; i++) {
-      const light = lights[i];
-      const color = light.color;
-      const intensity = light.intensity;
-      const distance2 = light.distance;
+      const light2 = lights[i];
+      const color = light2.color;
+      const intensity = light2.intensity;
+      const distance2 = light2.distance;
       let shadowMap = null;
-      if (light.shadow && light.shadow.map) {
-        if (light.shadow.map.texture.format === RGFormat) {
-          shadowMap = light.shadow.map.texture;
+      if (light2.shadow && light2.shadow.map) {
+        if (light2.shadow.map.texture.format === RGFormat) {
+          shadowMap = light2.shadow.map.texture;
         } else {
-          shadowMap = light.shadow.map.depthTexture || light.shadow.map.texture;
+          shadowMap = light2.shadow.map.depthTexture || light2.shadow.map.texture;
         }
       }
-      if (light.isAmbientLight) {
+      if (light2.isAmbientLight) {
         r += color.r * intensity;
         g += color.g * intensity;
         b += color.b * intensity;
-      } else if (light.isSunLight) {
-        const uniforms = cache2.get(light);
-        uniforms.color.copy(light.color).multiplyScalar(light.intensity);
-        if (light.castShadow) {
-          const shadow = light.shadow;
-          const shadowUniforms = shadowCache.get(light);
+      } else if (light2.isSunLight) {
+        const uniforms = cache2.get(light2);
+        uniforms.color.copy(light2.color).multiplyScalar(light2.intensity);
+        if (light2.castShadow) {
+          const shadow = light2.shadow;
+          const shadowUniforms = shadowCache.get(light2);
           shadowUniforms.shadowIntensity = shadow.intensity;
           shadowUniforms.shadowBias = shadow.bias;
           shadowUniforms.shadowNormalBias = shadow.normalBias;
@@ -38087,12 +38087,12 @@ function WebGLLights(extensions) {
         }
         state.sun[sunLength] = uniforms;
         sunLength++;
-      } else if (light.isDirectionalLight) {
-        const uniforms = cache2.get(light);
-        uniforms.color.copy(light.color).multiplyScalar(light.intensity);
-        if (light.castShadow) {
-          const shadow = light.shadow;
-          const shadowUniforms = shadowCache.get(light);
+      } else if (light2.isDirectionalLight) {
+        const uniforms = cache2.get(light2);
+        uniforms.color.copy(light2.color).multiplyScalar(light2.intensity);
+        if (light2.castShadow) {
+          const shadow = light2.shadow;
+          const shadowUniforms = shadowCache.get(light2);
           shadowUniforms.shadowIntensity = shadow.intensity;
           shadowUniforms.shadowBias = shadow.bias;
           shadowUniforms.shadowNormalBias = shadow.normalBias;
@@ -38100,30 +38100,30 @@ function WebGLLights(extensions) {
           shadowUniforms.shadowMapSize = shadow.mapSize;
           state.directionalShadow[directionalLength] = shadowUniforms;
           state.directionalShadowMap[directionalLength] = shadowMap;
-          state.directionalShadowMatrix[directionalLength] = light.shadow.matrix;
+          state.directionalShadowMatrix[directionalLength] = light2.shadow.matrix;
           numDirectionalShadows++;
         }
         state.directional[directionalLength] = uniforms;
         directionalLength++;
-      } else if (light.isSpotLight) {
-        const uniforms = cache2.get(light);
-        uniforms.position.setFromMatrixPosition(light.matrixWorld);
+      } else if (light2.isSpotLight) {
+        const uniforms = cache2.get(light2);
+        uniforms.position.setFromMatrixPosition(light2.matrixWorld);
         uniforms.color.copy(color).multiplyScalar(intensity);
         uniforms.distance = distance2;
-        uniforms.coneCos = Math.cos(light.angle);
-        uniforms.penumbraCos = Math.cos(light.angle * (1 - light.penumbra));
-        uniforms.decay = light.decay;
+        uniforms.coneCos = Math.cos(light2.angle);
+        uniforms.penumbraCos = Math.cos(light2.angle * (1 - light2.penumbra));
+        uniforms.decay = light2.decay;
         state.spot[spotLength] = uniforms;
-        const shadow = light.shadow;
-        if (light.map) {
-          state.spotLightMap[numSpotMaps] = light.map;
+        const shadow = light2.shadow;
+        if (light2.map) {
+          state.spotLightMap[numSpotMaps] = light2.map;
           numSpotMaps++;
-          shadow.updateMatrices(light);
-          if (light.castShadow) numSpotShadowsWithMaps++;
+          shadow.updateMatrices(light2);
+          if (light2.castShadow) numSpotShadowsWithMaps++;
         }
         state.spotLightMatrix[spotLength] = shadow.matrix;
-        if (light.castShadow) {
-          const shadowUniforms = shadowCache.get(light);
+        if (light2.castShadow) {
+          const shadowUniforms = shadowCache.get(light2);
           shadowUniforms.shadowIntensity = shadow.intensity;
           shadowUniforms.shadowBias = shadow.bias;
           shadowUniforms.shadowNormalBias = shadow.normalBias;
@@ -38134,21 +38134,21 @@ function WebGLLights(extensions) {
           numSpotShadows++;
         }
         spotLength++;
-      } else if (light.isRectAreaLight) {
-        const uniforms = cache2.get(light);
+      } else if (light2.isRectAreaLight) {
+        const uniforms = cache2.get(light2);
         uniforms.color.copy(color).multiplyScalar(intensity);
-        uniforms.halfWidth.set(light.width * 0.5, 0, 0);
-        uniforms.halfHeight.set(0, light.height * 0.5, 0);
+        uniforms.halfWidth.set(light2.width * 0.5, 0, 0);
+        uniforms.halfHeight.set(0, light2.height * 0.5, 0);
         state.rectArea[rectAreaLength] = uniforms;
         rectAreaLength++;
-      } else if (light.isPointLight) {
-        const uniforms = cache2.get(light);
-        uniforms.color.copy(light.color).multiplyScalar(light.intensity);
-        uniforms.distance = light.distance;
-        uniforms.decay = light.decay;
-        if (light.castShadow) {
-          const shadow = light.shadow;
-          const shadowUniforms = shadowCache.get(light);
+      } else if (light2.isPointLight) {
+        const uniforms = cache2.get(light2);
+        uniforms.color.copy(light2.color).multiplyScalar(light2.intensity);
+        uniforms.distance = light2.distance;
+        uniforms.decay = light2.decay;
+        if (light2.castShadow) {
+          const shadow = light2.shadow;
+          const shadowUniforms = shadowCache.get(light2);
           shadowUniforms.shadowIntensity = shadow.intensity;
           shadowUniforms.shadowBias = shadow.bias;
           shadowUniforms.shadowNormalBias = shadow.normalBias;
@@ -38158,15 +38158,15 @@ function WebGLLights(extensions) {
           shadowUniforms.shadowCameraFar = shadow.camera.far;
           state.pointShadow[pointLength] = shadowUniforms;
           state.pointShadowMap[pointLength] = shadowMap;
-          state.pointShadowMatrix[pointLength] = light.shadow.matrix;
+          state.pointShadowMatrix[pointLength] = light2.shadow.matrix;
           numPointShadows++;
         }
         state.point[pointLength] = uniforms;
         pointLength++;
-      } else if (light.isHemisphereLight) {
-        const uniforms = cache2.get(light);
-        uniforms.skyColor.copy(light.color).multiplyScalar(intensity);
-        uniforms.groundColor.copy(light.groundColor).multiplyScalar(intensity);
+      } else if (light2.isHemisphereLight) {
+        const uniforms = cache2.get(light2);
+        uniforms.skyColor.copy(light2.color).multiplyScalar(intensity);
+        uniforms.groundColor.copy(light2.groundColor).multiplyScalar(intensity);
         state.hemi[hemiLength] = uniforms;
         hemiLength++;
       }
@@ -38229,49 +38229,49 @@ function WebGLLights(extensions) {
     let hemiLength = 0;
     const viewMatrix = camera.matrixWorldInverse;
     for (let i = 0, l = lights.length; i < l; i++) {
-      const light = lights[i];
-      if (light.isSunLight) {
+      const light2 = lights[i];
+      if (light2.isSunLight) {
         const uniforms = state.sun[sunLength];
-        uniforms.direction.setFromMatrixPosition(light.matrixWorld);
+        uniforms.direction.setFromMatrixPosition(light2.matrixWorld);
         uniforms.direction.transformDirection(viewMatrix);
         sunLength++;
-      } else if (light.isDirectionalLight) {
+      } else if (light2.isDirectionalLight) {
         const uniforms = state.directional[directionalLength];
-        uniforms.direction.setFromMatrixPosition(light.matrixWorld);
-        vector3.setFromMatrixPosition(light.target.matrixWorld);
+        uniforms.direction.setFromMatrixPosition(light2.matrixWorld);
+        vector3.setFromMatrixPosition(light2.target.matrixWorld);
         uniforms.direction.sub(vector3);
         uniforms.direction.transformDirection(viewMatrix);
         directionalLength++;
-      } else if (light.isSpotLight) {
+      } else if (light2.isSpotLight) {
         const uniforms = state.spot[spotLength];
-        uniforms.position.setFromMatrixPosition(light.matrixWorld);
+        uniforms.position.setFromMatrixPosition(light2.matrixWorld);
         uniforms.position.applyMatrix4(viewMatrix);
-        uniforms.direction.setFromMatrixPosition(light.matrixWorld);
-        vector3.setFromMatrixPosition(light.target.matrixWorld);
+        uniforms.direction.setFromMatrixPosition(light2.matrixWorld);
+        vector3.setFromMatrixPosition(light2.target.matrixWorld);
         uniforms.direction.sub(vector3);
         uniforms.direction.transformDirection(viewMatrix);
         spotLength++;
-      } else if (light.isRectAreaLight) {
+      } else if (light2.isRectAreaLight) {
         const uniforms = state.rectArea[rectAreaLength];
-        uniforms.position.setFromMatrixPosition(light.matrixWorld);
+        uniforms.position.setFromMatrixPosition(light2.matrixWorld);
         uniforms.position.applyMatrix4(viewMatrix);
         matrix42.identity();
-        matrix4.copy(light.matrixWorld);
+        matrix4.copy(light2.matrixWorld);
         matrix4.premultiply(viewMatrix);
         matrix42.extractRotation(matrix4);
-        uniforms.halfWidth.set(light.width * 0.5, 0, 0);
-        uniforms.halfHeight.set(0, light.height * 0.5, 0);
+        uniforms.halfWidth.set(light2.width * 0.5, 0, 0);
+        uniforms.halfHeight.set(0, light2.height * 0.5, 0);
         uniforms.halfWidth.applyMatrix4(matrix42);
         uniforms.halfHeight.applyMatrix4(matrix42);
         rectAreaLength++;
-      } else if (light.isPointLight) {
+      } else if (light2.isPointLight) {
         const uniforms = state.point[pointLength];
-        uniforms.position.setFromMatrixPosition(light.matrixWorld);
+        uniforms.position.setFromMatrixPosition(light2.matrixWorld);
         uniforms.position.applyMatrix4(viewMatrix);
         pointLength++;
-      } else if (light.isHemisphereLight) {
+      } else if (light2.isHemisphereLight) {
         const uniforms = state.hemi[hemiLength];
-        uniforms.direction.setFromMatrixPosition(light.matrixWorld);
+        uniforms.direction.setFromMatrixPosition(light2.matrixWorld);
         uniforms.direction.transformDirection(viewMatrix);
         hemiLength++;
       }
@@ -38294,11 +38294,11 @@ function WebGLRenderState(extensions) {
     shadowsArray.length = 0;
     lightProbeGridArray.length = 0;
   }
-  function pushLight(light) {
-    if (light.isLightProbeGrid) {
-      lightProbeGridArray.push(light);
+  function pushLight(light2) {
+    if (light2.isLightProbeGrid) {
+      lightProbeGridArray.push(light2);
     } else {
-      lightsArray.push(light);
+      lightsArray.push(light2);
     }
   }
   function pushShadow(shadowLight) {
@@ -38442,10 +38442,10 @@ function WebGLShadowMap(renderer2, objects, capabilities) {
       });
     }
     for (let i = 0, il = lights.length; i < il; i++) {
-      const light = lights[i];
-      const shadow = light.shadow;
+      const light2 = lights[i];
+      const shadow = light2.shadow;
       if (shadow === void 0) {
-        warn("WebGLShadowMap:", light, "has no shadow.");
+        warn("WebGLShadowMap:", light2, "has no shadow.");
         continue;
       }
       if (shadow.autoUpdate === false && shadow.needsUpdate === false) continue;
@@ -38476,7 +38476,7 @@ function WebGLShadowMap(renderer2, objects, capabilities) {
           shadow.map.dispose();
         }
         if (this.type === VSMShadowMap) {
-          if (light.isPointLight) {
+          if (light2.isPointLight) {
             warn("WebGLShadowMap: VSM shadow maps are not supported for PointLights. Use PCF or BasicShadowMap instead.");
             continue;
           }
@@ -38487,22 +38487,22 @@ function WebGLShadowMap(renderer2, objects, capabilities) {
             magFilter: LinearFilter,
             generateMipmaps: false
           });
-          shadow.map.texture.name = light.name + ".shadowMap";
+          shadow.map.texture.name = light2.name + ".shadowMap";
           shadow.map.depthTexture = new DepthTexture(_shadowMapSize.x, _shadowMapSize.y, FloatType);
-          shadow.map.depthTexture.name = light.name + ".shadowMapDepth";
+          shadow.map.depthTexture.name = light2.name + ".shadowMapDepth";
           shadow.map.depthTexture.format = DepthFormat;
           shadow.map.depthTexture.compareFunction = null;
           shadow.map.depthTexture.minFilter = NearestFilter;
           shadow.map.depthTexture.magFilter = NearestFilter;
         } else {
-          if (light.isPointLight) {
+          if (light2.isPointLight) {
             shadow.map = new WebGLCubeRenderTarget(_shadowMapSize.x);
             shadow.map.depthTexture = new CubeDepthTexture(_shadowMapSize.x, UnsignedIntType);
           } else {
             shadow.map = new WebGLRenderTarget(_shadowMapSize.x, _shadowMapSize.y);
             shadow.map.depthTexture = new DepthTexture(_shadowMapSize.x, _shadowMapSize.y, UnsignedIntType);
           }
-          shadow.map.depthTexture.name = light.name + ".shadowMap";
+          shadow.map.depthTexture.name = light2.name + ".shadowMap";
           shadow.map.depthTexture.format = DepthFormat;
           if (this.type === PCFShadowMap) {
             shadow.map.depthTexture.compareFunction = reversedDepthBuffer ? GreaterEqualCompare : LessEqualCompare;
@@ -38520,19 +38520,19 @@ function WebGLShadowMap(renderer2, objects, capabilities) {
         shadow.map.setSize(_shadowMapSize.x, _shadowMapSize.y);
       }
       const faceCount = shadow.map.isWebGLCubeRenderTarget ? 6 : shadow.getViewportCount();
-      if (light.isPointLight !== true) shadow.updateMatrices(light, camera);
+      if (light2.isPointLight !== true) shadow.updateMatrices(light2, camera);
       const layers = (shadow.camera.layers.mask & 4294967294) !== 0 ? shadow.camera.layers : camera.layers;
       for (let face = 0; face < faceCount; face++) {
         const shadowCamera = shadow.getCamera(face);
-        if (light.isPointLight) {
+        if (light2.isPointLight) {
           const camera2 = shadow.camera;
           const shadowMatrix = shadow.matrix;
-          const far = light.distance || camera2.far;
+          const far = light2.distance || camera2.far;
           if (far !== camera2.far) {
             camera2.far = far;
             camera2.updateProjectionMatrix();
           }
-          _lightPositionWorld.setFromMatrixPosition(light.matrixWorld);
+          _lightPositionWorld.setFromMatrixPosition(light2.matrixWorld);
           camera2.position.copy(_lightPositionWorld);
           _lookTarget.copy(camera2.position);
           _lookTarget.add(_cubeDirections[face]);
@@ -38561,7 +38561,7 @@ function WebGLShadowMap(renderer2, objects, capabilities) {
           _state.viewport(_viewport);
         }
         _frustum2 = shadow.getFrustum(face);
-        renderObject(scene, camera, shadowCamera, light, layers, this.type);
+        renderObject(scene, camera, shadowCamera, light2, layers, this.type);
       }
       if (shadow.isPointLightShadow !== true && this.type === VSMShadowMap) {
         VSMPass(shadow, camera);
@@ -38601,13 +38601,13 @@ function WebGLShadowMap(renderer2, objects, capabilities) {
     renderer2.clear();
     renderer2.renderBufferDirect(camera, null, geometry, shadowMaterialHorizontal, fullScreenMesh, null);
   }
-  function getDepthMaterial(object, material2, light, type) {
+  function getDepthMaterial(object, material2, light2, type) {
     let result = null;
-    const customMaterial = light.isPointLight === true ? object.customDistanceMaterial : object.customDepthMaterial;
+    const customMaterial = light2.isPointLight === true ? object.customDistanceMaterial : object.customDepthMaterial;
     if (customMaterial !== void 0) {
       result = customMaterial;
     } else {
-      result = light.isPointLight === true ? _distanceMaterial : _depthMaterial;
+      result = light2.isPointLight === true ? _distanceMaterial : _depthMaterial;
       if (renderer2.localClippingEnabled && material2.clipShadows === true && Array.isArray(material2.clippingPlanes) && material2.clippingPlanes.length !== 0 || material2.displacementMap && material2.displacementScale !== 0 || material2.alphaMap && material2.alphaTest > 0 || material2.map && material2.alphaTest > 0 || material2.alphaToCoverage === true) {
         const keyA = result.uuid, keyB = material2.uuid;
         let materialsForVariant = _materialCache[keyA];
@@ -38642,13 +38642,13 @@ function WebGLShadowMap(renderer2, objects, capabilities) {
     result.displacementBias = material2.displacementBias;
     result.wireframeLinewidth = material2.wireframeLinewidth;
     result.linewidth = material2.linewidth;
-    if (light.isPointLight === true && result.isMeshDistanceMaterial === true) {
+    if (light2.isPointLight === true && result.isMeshDistanceMaterial === true) {
       const materialProperties = renderer2.properties.get(result);
-      materialProperties.light = light;
+      materialProperties.light = light2;
     }
     return result;
   }
-  function renderObject(object, camera, shadowCamera, light, layers, type) {
+  function renderObject(object, camera, shadowCamera, light2, layers, type) {
     if (object.visible === false) return;
     const visible = object.layers.test(layers);
     if (visible && (object.isMesh || object.isLine || object.isPoints)) {
@@ -38662,14 +38662,14 @@ function WebGLShadowMap(renderer2, objects, capabilities) {
             const group = groups[k];
             const groupMaterial = material2[group.materialIndex];
             if (groupMaterial && groupMaterial.visible) {
-              const depthMaterial = getDepthMaterial(object, groupMaterial, light, type);
+              const depthMaterial = getDepthMaterial(object, groupMaterial, light2, type);
               object.onBeforeShadow(renderer2, object, camera, shadowCamera, geometry, depthMaterial, group);
               renderer2.renderBufferDirect(shadowCamera, null, geometry, depthMaterial, object, group);
               object.onAfterShadow(renderer2, object, camera, shadowCamera, geometry, depthMaterial, group);
             }
           }
         } else if (material2.visible) {
-          const depthMaterial = getDepthMaterial(object, material2, light, type);
+          const depthMaterial = getDepthMaterial(object, material2, light2, type);
           object.onBeforeShadow(renderer2, object, camera, shadowCamera, geometry, depthMaterial, null);
           renderer2.renderBufferDirect(shadowCamera, null, geometry, depthMaterial, object, null);
           object.onAfterShadow(renderer2, object, camera, shadowCamera, geometry, depthMaterial, null);
@@ -38678,7 +38678,7 @@ function WebGLShadowMap(renderer2, objects, capabilities) {
     }
     const children = object.children;
     for (let i = 0, l = children.length; i < l; i++) {
-      renderObject(children[i], camera, shadowCamera, light, layers, type);
+      renderObject(children[i], camera, shadowCamera, light2, layers, type);
     }
   }
   function onMaterialDispose(event) {
@@ -41823,10 +41823,10 @@ function WebGLMaterials(renderer2, properties) {
     }
   }
   function refreshUniformsDistance(uniforms, material2) {
-    const light = properties.get(material2).light;
-    uniforms.referencePosition.value.setFromMatrixPosition(light.matrixWorld);
-    uniforms.nearDistance.value = light.shadow.camera.near;
-    uniforms.farDistance.value = light.shadow.camera.far;
+    const light2 = properties.get(material2).light;
+    uniforms.referencePosition.value.setFromMatrixPosition(light2.matrixWorld);
+    uniforms.nearDistance.value = light2.shadow.camera.near;
+    uniforms.farDistance.value = light2.shadow.camera.far;
   }
   return {
     refreshFogUniforms,
@@ -45504,6 +45504,7 @@ const CATALOG = {
   pedestal: e("Brass pedestal table", 13, 13, 24, "#b08d4c"),
   cubby: e("Five-cubby oak bookcase", 35, 12, 25, "#e3ac77"),
   paperlamp: e("Paper table lamp", 13, 13, 12.5, "#8a4f2c"),
+  "marble-lamp": { ...e("Marble dome lamp", 9.5, 9.5, 12, "#eb9a1c"), bulb: { height: 0.78, strength: 0.6 } },
   winerack: e("Oak wine rack", 16.75, 12.5, 15, "#c39661"),
   lamp: e("Floor lamp", 12, 12, 60, "#e2ab58"),
   tablelamp: e("Table lamp", 10, 10, 18, "#4f6b73"),
@@ -45628,7 +45629,7 @@ const FLAT_TOPS = /* @__PURE__ */ new Set([
   "tv"
 ]);
 const holdsThings = (i) => FLAT_TOPS.has(i.type);
-const SMALL = /* @__PURE__ */ new Set(["bookpile", "tablelamp", "paperlamp", "winerack", "pothos", "plant", "fern", "calathea", "peperomia", "palm", "olive", "turntable"]);
+const SMALL = /* @__PURE__ */ new Set(["bookpile", "tablelamp", "paperlamp", "marble-lamp", "winerack", "pothos", "plant", "fern", "calathea", "peperomia", "palm", "olive", "turntable"]);
 const isSmall = (i) => SMALL.has(i.type);
 function addToCatalog(type, entry, { flatTop, small, soft }) {
   CATALOG[type] = entry;
@@ -46320,9 +46321,9 @@ function readingNook(g, w, d, h, c) {
   g.add(head);
   const cone = new LatheGeometry([[0.5, 0.4], [0.9, 0], [2.7, -4]].map(([r, v]) => new Vector2(r, v)), 36);
   solid$5(head, cone, paint("#b8924f", { metalness: 0.65, roughness: 0.35, side: DoubleSide }));
-  const glow = new Mesh(new SphereGeometry(1.5, 24, 16), SHADE);
-  glow.position.y = -2.8;
-  head.add(glow);
+  const glow2 = new Mesh(new SphereGeometry(1.5, 24, 16), SHADE);
+  glow2.position.y = -2.8;
+  head.add(glow2);
 }
 const sides$1 = [-1, 1];
 function cushion(g, w, h, d, x, y, z, color, crown, upright = false) {
@@ -46645,16 +46646,16 @@ function rounded(w, h, r) {
 }
 const mirrors = { still: false };
 function reflector(pane) {
-  const glass = new Reflector(pane, { color: 12237755, textureWidth: 1024, textureHeight: 1024, multisample: 0 });
-  glass.geometry.addEventListener("dispose", () => glass.dispose());
-  const reflect = glass.onBeforeRender;
-  glass.onBeforeRender = function(...args) {
+  const glass2 = new Reflector(pane, { color: 12237755, textureWidth: 1024, textureHeight: 1024, multisample: 0 });
+  glass2.geometry.addEventListener("dispose", () => glass2.dispose());
+  const reflect = glass2.onBeforeRender;
+  glass2.onBeforeRender = function(...args) {
     if (mirrors.still) return;
     mirrors.still = true;
     reflect.apply(this, args);
     mirrors.still = false;
   };
-  return glass;
+  return glass2;
 }
 function arch(w, h, inset) {
   const r = w / 2 - inset;
@@ -46672,9 +46673,9 @@ function archMirror(g, w, d, h, c) {
   frame2.position.z = -d / 2;
   frame2.castShadow = frame2.receiveShadow = true;
   g.add(frame2);
-  const glass = reflector(new ShapeGeometry(arch(w, h, 0.8), 40));
-  glass.position.z = d * 0.2;
-  g.add(glass);
+  const glass2 = reflector(new ShapeGeometry(arch(w, h, 0.8), 40));
+  glass2.position.z = d * 0.2;
+  g.add(glass2);
   const back = new Mesh(new ShapeGeometry(arch(w, h, 0.8), 40), wood(shade(c, 0.7)));
   back.rotation.y = Math.PI;
   back.position.z = -d / 2 + 0.05;
@@ -48680,6 +48681,132 @@ function slatScreen(g, w, d, h, c) {
     box(g, 1.1, h - rail * 1.7, d * 0.7, -w / 2 + 0.55 + k * (w - 1.1) / slats, rail, 0, look, 0.08);
   }
 }
+let stone;
+function marble() {
+  if (stone) return stone;
+  const roll = dice(41), size = 32;
+  const table = Array.from({ length: size ** 3 }, () => roll());
+  const wrap = (n) => (n % size + size) % size;
+  const ease = (t) => t * t * (3 - 2 * t);
+  const noise2 = (x, y, z) => {
+    const i = Math.floor(x), j = Math.floor(y), k = Math.floor(z);
+    const u = ease(x - i), v = ease(y - j), w = ease(z - k);
+    let sum = 0;
+    for (let n = 0; n < 8; n++) {
+      const a = n & 1, b = n >> 1 & 1, c = n >> 2;
+      sum += table[wrap(i + a) + size * (wrap(j + b) + size * wrap(k + c))] * (a ? u : 1 - u) * (b ? v : 1 - v) * (c ? w : 1 - w);
+    }
+    return sum;
+  };
+  const cloud = (x, y, z) => {
+    let sum = 0, share = 0.5;
+    for (let n = 0; n < 5; n++, share /= 2) sum += share * noise2(x * 2 ** n + n * 7, y * 2 ** n + n * 3, z * 2 ** n + n * 5);
+    return sum / 0.97;
+  };
+  const wide = 512, tall = 384, pixels = new Uint8Array(wide * tall * 4);
+  const dark = new Color("#0f211c"), green = new Color("#35574a"), pale = new Color("#8aa796");
+  const color = new Color();
+  for (let j = 0; j < tall; j++) {
+    for (let i = 0; i < wide; i++) {
+      const angle = i / wide * Math.PI * 2;
+      const x = 1.9 * Math.cos(angle) + 9, y = j / tall * 9.6 + 9, z = 1.9 * Math.sin(angle) + 9;
+      const drift = cloud(x * 0.8, y * 0.5, z * 0.8);
+      const patch2 = cloud(x * 2.6 + drift * 4, y * 1.3 + drift * 3, z * 2.6);
+      const fleck = cloud(x * 5 + drift * 6, y * 2.6, z * 5 + 4);
+      color.copy(dark).lerp(green, MathUtils.smoothstep(patch2, 0.36, 0.74) * 0.75).lerp(pale, 0.45 * MathUtils.smoothstep(fleck, 0.6, 0.78) * MathUtils.smoothstep(patch2, 0.42, 0.6)).convertLinearToSRGB();
+      pixels.set([color.r * 255, color.g * 255, color.b * 255, 255], (j * wide + i) * 4);
+    }
+  }
+  stone = new DataTexture(pixels, wide, tall);
+  stone.colorSpace = SRGBColorSpace;
+  stone.wrapS = RepeatWrapping;
+  stone.minFilter = LinearMipmapLinearFilter;
+  stone.magFilter = LinearFilter;
+  stone.generateMipmaps = true;
+  stone.anisotropy = 8;
+  stone.needsUpdate = true;
+  return stone;
+}
+let light;
+function glow() {
+  if (light) return light;
+  const steps = 128, pixels = new Uint8Array(steps * 4);
+  for (let k = 0; k < steps; k++) {
+    const t = k / (steps - 1), s = MathUtils.smoothstep;
+    const lit = 255 * (0.62 - 0.4 * s(t, 0.12, 0.48) + 0.85 * s(t, 0.6, 1));
+    pixels.set([lit, lit, lit, 255], k * 4);
+  }
+  light = new DataTexture(pixels, 1, steps);
+  light.minFilter = light.magFilter = LinearFilter;
+  light.needsUpdate = true;
+  return light;
+}
+const glasses = /* @__PURE__ */ new Map();
+function glass(color) {
+  let both = glasses.get(color);
+  if (!both) {
+    const common2 = { side: DoubleSide, emissive: new Color(color) };
+    both = {
+      outer: new MeshStandardMaterial({ ...common2, color: shade(color, 0.6), roughness: 0.12, emissiveMap: glow(), emissiveIntensity: 1.1 }),
+      inner: new MeshStandardMaterial({ ...common2, color: shade(color, 1.3), roughness: 0.4, emissiveIntensity: 1.2 })
+    };
+    glasses.set(color, both);
+  }
+  return both;
+}
+function domeLamp(parent, w, d, h, color) {
+  fitted(parent, w, d, h, (g) => {
+    const turned2 = (profile2, look) => {
+      const along = [0];
+      for (let k = 1; k < profile2.length; k++) {
+        along.push(along[k - 1] + Math.hypot(profile2[k][0] - profile2[k - 1][0], profile2[k][1] - profile2[k - 1][1]));
+      }
+      const shape = new LatheGeometry(profile2.map(([r, y]) => new Vector2(r, y)), 96);
+      const uv = shape.attributes.uv;
+      for (let i = 0; i < uv.count; i++) uv.setY(i, along[i % profile2.length] / along.at(-1));
+      const mesh2 = new Mesh(shape, look);
+      mesh2.castShadow = mesh2.receiveShadow = true;
+      g.add(mesh2);
+    };
+    const arc = (r, y, wide, tall, from, to, steps) => Array.from({ length: steps + 1 }, (_, k) => {
+      const a = from + (to - from) * (k / steps);
+      return [r + wide * Math.cos(a), y + tall * Math.sin(a)];
+    });
+    turned2([
+      [0, 0],
+      [1.72, 0],
+      [1.78, 0.01],
+      [1.88, 0.09],
+      [1.9, 0.15],
+      [1.9, 0.2],
+      [1.9, 7.42],
+      [1.9, 7.46],
+      [1.88, 7.5],
+      [1.6, 7.76],
+      [1.56, 7.79],
+      [1.5, 7.8],
+      [0, 7.8]
+    ], paint("#ffffff", { map: marble(), roughness: 0.2 }));
+    const brass2 = paint("#c79a4b", { metalness: 0.6, roughness: 0.3 });
+    turned2([[0, 7.78], [1.1, 7.78], [1.13, 7.81], [1.13, 7.87], [1.1, 7.9], [0, 7.9]], brass2);
+    turned2([[0.55, 7.88], [0.55, 11.7]], brass2);
+    turned2([[0, 11.6], [0.93, 11.6], [0.97, 11.64], [0.97, 11.95], [0.93, 12], [0, 12]], brass2);
+    const outside = [
+      [4.68, 8.9],
+      [4.73, 8.92],
+      [4.75, 8.98],
+      [4.75, 9.3],
+      ...arc(3.35, 10.2, 1.4, 1.2, 0, Math.PI / 2 - 0.12, 24),
+      [2.4, 11.55],
+      [1.4, 11.65],
+      [0.5, 11.68]
+    ];
+    const { outer, inner } = glass(color);
+    turned2(outside, outer);
+    const inside2 = outside.slice(3).map(([r, y]) => [Math.max(0.5, r - 0.12), y - 0.1]);
+    turned2([[4.68, 8.9], [4.63, 8.95], ...inside2], inner);
+  });
+}
 function solid$2(g, geometry, look) {
   const mesh2 = new Mesh(geometry, look);
   mesh2.castShadow = mesh2.receiveShadow = true;
@@ -48974,7 +49101,7 @@ function railShape() {
   }
   return s.lineTo(-INNER / 2, RAIL).closePath();
 }
-function bottle(g, x, y, z, glass, foil) {
+function bottle(g, x, y, z, glass2, foil) {
   const turned2 = (points, look) => {
     const mesh2 = new Mesh(new LatheGeometry(points.map(([r, at2]) => new Vector2(r, at2)), 32), look);
     mesh2.rotation.x = Math.PI / 2;
@@ -48984,7 +49111,7 @@ function bottle(g, x, y, z, glass, foil) {
   };
   turned2(
     [[0, 0.3], [1.1, 0], [1.4, 0.05], [BOTTLE, 0.2], [BOTTLE, 7.3], [1.38, 7.8], [1.05, 8.4], [0.68, 8.9], [0.56, 9.4], [0.54, 10]],
-    paint(glass, { roughness: 0.18 })
+    paint(glass2, { roughness: 0.18 })
   );
   turned2([[BOTTLE + 0.01, 2.3], [BOTTLE + 0.01, 5.9]], paint("#efe6d2", { roughness: 0.9 }));
   turned2([[0.56, 9.7], [0.57, 11.4], [0.6, 11.45], [0.6, LENGTH - 0.05], [0.55, LENGTH], [0, LENGTH]], paint(foil, { roughness: 0.45 }));
@@ -49031,8 +49158,8 @@ function wineRack(g, w, d, h, c) {
   under.geometry.computeVertexNormals();
   const wines = [["#1d2f22", "#6b1f2a"], ["#23371f", "#b08d4a"], ["#1b2a20", "#2a2a2c"], ["#23371f", "#6b1f2a"], ["#1d2f22", "#2a2a2c"], ["#4a4a22", "#b08d4a"]];
   const base = DEEP - back - LENGTH;
-  wines.forEach(([glass, foil], k) => {
-    bottle(rack, (k % 3 - 1) * PITCH, TIERS[Math.floor(k / 3)] + 1 + BOTTLE, base, glass, foil);
+  wines.forEach(([glass2, foil], k) => {
+    bottle(rack, (k % 3 - 1) * PITCH, TIERS[Math.floor(k / 3)] + 1 + BOTTLE, base, glass2, foil);
   });
 }
 const loaded = /* @__PURE__ */ new Map();
@@ -49491,6 +49618,7 @@ const MODELS = {
   desklibrary: deskLibrary,
   lantern,
   paperlamp: paperLamp,
+  "marble-lamp": domeLamp,
   winerack: wineRack,
   gallery: galleryWall,
   wallpanel: wallPanel,
@@ -49534,9 +49662,9 @@ function thumbnail(item, from = [440, 400, 800], pixels = 220) {
   const camera = new OrthographicCamera(-radius, radius, radius, -radius, 0.1, 2e3);
   camera.position.set(...from).add(center);
   camera.lookAt(center);
-  const light = new DirectionalLight(16775151, 2.6);
-  light.position.set(-3, 6, 4);
-  scene.add(model, light, new HemisphereLight(16777215, 13094100, 1.85));
+  const light2 = new DirectionalLight(16775151, 2.6);
+  light2.position.set(-3, 6, 4);
+  scene.add(model, light2, new HemisphereLight(16777215, 13094100, 1.85));
   renderer.render(scene, camera);
   const url = renderer.domElement.toDataURL();
   clear(model);
@@ -49552,6 +49680,7 @@ const kinds = [
   [/olive (branch|tree|plant)/, "olive"],
   [/(jute|sisal)/, "jute"],
   [/(paper|lantern)\b.*lamp|lamp.*\b(paper|lantern)/, "paperlamp"],
+  [/(marble|dome|mushroom|amber)\b.*lamp/, "marble-lamp"],
   [/(table|desk|bedside|nightstand) (lamp|light)/, "tablelamp"],
   [/\bwine\b/, "winerack"],
   [/(pedestal|martini|drinks?|brass (side|end|accent)) table/, "pedestal"],
@@ -49652,7 +49781,7 @@ const CATEGORIES = {
     "basket",
     "catcabinet"
   ],
-  Lighting: ["lamp", "tablelamp", "paperlamp", "sconce", "lantern"],
+  Lighting: ["lamp", "tablelamp", "paperlamp", "marble-lamp", "sconce", "lantern"],
   Textiles: ["rug", "vintage", "striped", "jute", "pillow", "throw", "drape"],
   Walls: [
     "picture",
@@ -49938,11 +50067,11 @@ function zonesOf(rooms) {
   });
 }
 function sunnySide(walls) {
-  const glass = /* @__PURE__ */ new Map();
+  const glass2 = /* @__PURE__ */ new Map();
   for (const w of walls) {
-    for (const o of w.openings) if (o.kind === "window") glass.set(w.outward.join(), (glass.get(w.outward.join()) ?? 0) + (o.to - o.from) * (o.top - o.sill));
+    for (const o of w.openings) if (o.kind === "window") glass2.set(w.outward.join(), (glass2.get(w.outward.join()) ?? 0) + (o.to - o.from) * (o.top - o.sill));
   }
-  const [side = "1,0"] = [...glass].filter(([k]) => k !== "0,0").sort((a, b) => b[1] - a[1])[0] ?? [];
+  const [side = "1,0"] = [...glass2].filter(([k]) => k !== "0,0").sort((a, b) => b[1] - a[1])[0] ?? [];
   const [x, y] = side.split(",").map(Number);
   return x ? [x, 0.34] : [0.34, y];
 }
@@ -53289,36 +53418,36 @@ class Bounce {
     this.setUp(this.day, p, outside[0]);
     this.setUp(this.night, p, outside[1]);
   }
-  setUp(light, p, outside) {
-    for (const r of light.rooms) {
+  setUp(light2, p, outside) {
+    for (const r of light2.rooms) {
       r.probes.dispose();
       r.picture?.dispose();
     }
-    light.outside?.dispose();
-    light.group.clear();
+    light2.outside?.dispose();
+    light2.group.clear();
     const height = p.ceil - p.lowest;
     const count = (size) => Math.min(12, Math.max(2, Math.round(size / SPACING)));
     const room = ([x0, y0, x1, y1]) => {
       const wide = x1 - x0, depth = y1 - y0;
       const probes = new LightProbeGridWebGL(wide, height, depth, count(wide), 3, count(depth));
       probes.position.set((x0 + x1) / 2, height / 2 + p.lowest, (y0 + y1) / 2);
-      light.group.add(probes);
+      light2.group.add(probes);
       return { probes, picture: null, center: new Vector3((x0 + x1) / 2, 54, (y0 + y1) / 2) };
     };
-    light.rooms = p.zones.map((z) => room(z.rect));
-    light.outside = new LightProbeGridWebGL(4e3, 4e3, 4e3, 1, 1, 1);
-    light.outside.priority = -1;
-    light.group.add(light.outside);
+    light2.rooms = p.zones.map((z) => room(z.rect));
+    light2.outside = new LightProbeGridWebGL(4e3, 4e3, 4e3, 1, 1, 1);
+    light2.outside.priority = -1;
+    light2.group.add(light2.outside);
     const sky = new Scene();
     sky.background = outside;
-    light.outside.bake(this.renderer, sky);
-    light.round = 0;
+    light2.outside.bake(this.renderer, sky);
+    light2.round = 0;
   }
   /** Measures the light again, starting from what is known so that nothing flickers. */
   restart() {
-    for (const light of [this.day, this.night]) {
-      light.roundsLeft = light.round ? ROUNDS - 1 : ROUNDS;
-      light.room = light.probe = 0;
+    for (const light2 of [this.day, this.night]) {
+      light2.roundsLeft = light2.round ? ROUNDS - 1 : ROUNDS;
+      light2.room = light2.probe = 0;
     }
   }
   /** The room around a point, as shiny things there reflect it. */
@@ -53329,25 +53458,25 @@ class Bounce {
   /** Measures some more of the light in use. Show the closed building meanwhile. Returns whether a round is complete. */
   step(scene, budget = BUDGET_MS) {
     const { shadowMap } = this.renderer;
-    const light = this.now;
+    const light2 = this.now;
     const drawShadows = shadowMap.render;
     shadowMap.render = () => {
     };
     mirrors.still = true;
     const end = performance.now() + budget;
     try {
-      while (light.roundsLeft && performance.now() < end) {
-        const { probes, center } = light.rooms[light.room];
+      while (light2.roundsLeft && performance.now() < end) {
+        const { probes, center } = light2.rooms[light2.room];
         scene.environment = this.pictureAt(center.x, center.z);
         const { x, y, z } = probes.resolution;
-        probes.bake(this.renderer, scene, { start: light.probe, count: 1, pass: light.round, near: 1, far: 1500 });
-        if (++light.probe < x * y * z) continue;
-        light.probe = 0;
-        if (++light.room < light.rooms.length) continue;
-        light.room = 0;
-        light.round++;
-        light.roundsLeft--;
-        for (const r of light.rooms) this.photograph(r, scene);
+        probes.bake(this.renderer, scene, { start: light2.probe, count: 1, pass: light2.round, near: 1, far: 1500 });
+        if (++light2.probe < x * y * z) continue;
+        light2.probe = 0;
+        if (++light2.room < light2.rooms.length) continue;
+        light2.room = 0;
+        light2.round++;
+        light2.roundsLeft--;
+        for (const r of light2.rooms) this.photograph(r, scene);
         return true;
       }
     } finally {
@@ -53617,7 +53746,7 @@ class Finish {
     this.renderer.setRenderTarget(null);
   }
   render(scene, camera, moving = false) {
-    const { renderer: renderer2, shared, glow, developed } = this;
+    const { renderer: renderer2, shared, glow: glow2, developed } = this;
     const { picture: picture2, rough, occlusion, blooms } = moving ? this.soft : this.sharp;
     const draw = (quad, to) => {
       renderer2.setRenderTarget(to);
@@ -53633,9 +53762,9 @@ class Finish {
     this.soften.material.uniforms.source.value = rough.texture;
     draw(this.soften, occlusion);
     const sample = (from, least) => {
-      glow.source.value = from.texture;
-      glow.pixel.value.set(1 / from.width, 1 / from.height);
-      glow.least.value = least;
+      glow2.source.value = from.texture;
+      glow2.pixel.value.set(1 / from.width, 1 / from.height);
+      glow2.least.value = least;
     };
     blooms.forEach((to, k) => {
       sample(blooms[k - 1] ?? picture2, k ? 0 : 1.2 / this.exposure);
@@ -54264,10 +54393,10 @@ function ceiling(g, p) {
       g.add(surface2);
     }
     for (const [x, y] of r.downlights ?? spread(r)) {
-      const light = new Mesh(new CircleGeometry(2.6, 20), DOWNLIGHT);
-      light.rotation.x = Math.PI / 2;
-      light.position.set(x, p.ceil - 0.3, y);
-      g.add(light);
+      const light2 = new Mesh(new CircleGeometry(2.6, 20), DOWNLIGHT);
+      light2.rotation.x = Math.PI / 2;
+      light2.position.set(x, p.ceil - 0.3, y);
+      g.add(light2);
     }
   }
 }
@@ -54465,9 +54594,9 @@ class View {
   updateDaylight() {
     const p = this.planner.plan;
     this.placeSun(p);
-    for (const light of this.daylight) {
-      this.scene.remove(light, light.target);
-      light.dispose();
+    for (const light2 of this.daylight) {
+      this.scene.remove(light2, light2.target);
+      light2.dispose();
     }
     this.daylight.length = 0;
     for (const { wall: wall2, middle, sill, top, width, strength } of windowLights(p)) {
@@ -54476,18 +54605,18 @@ class View {
       const [x, y] = dx ? [dx > 0 ? x1 : x0, middle] : [middle, dy > 0 ? y1 : y0];
       const [a0, b0, a1, b1] = roomAt(p, x + dx * 2, y + dy * 2)?.areas.find((a) => x + dx * 2 >= a[0] && x + dx * 2 <= a[2] && y + dy * 2 >= a[1] && y + dy * 2 <= a[3]) ?? [0, 0, 160, 160];
       const reach = (dx ? a1 - a0 : b1 - b0) + 170;
-      const light = new SpotLight(16777215, 0, reach, 1.35, 0.77, 0.72);
-      light.userData.midday = 18 * LIGHT * strength * Math.min(2, Math.max(1, width / 60));
-      light.position.set(x + 2 * dx, wall2.base + sill + (top - sill) * 0.62, y + 2 * dy);
-      light.target.position.set(x + 125 * dx, 5, y + 125 * dy);
-      light.castShadow = true;
-      light.shadow.mapSize.set(2048, 2048);
-      light.shadow.camera.near = 1;
-      light.shadow.normalBias = 0.35;
-      light.shadow.bias = -5e-4;
-      light.shadow.radius = 3;
-      this.daylight.push(light);
-      this.scene.add(light, light.target);
+      const light2 = new SpotLight(16777215, 0, reach, 1.35, 0.77, 0.72);
+      light2.userData.midday = 18 * LIGHT * strength * Math.min(2, Math.max(1, width / 60));
+      light2.position.set(x + 2 * dx, wall2.base + sill + (top - sill) * 0.62, y + 2 * dy);
+      light2.target.position.set(x + 125 * dx, 5, y + 125 * dy);
+      light2.castShadow = true;
+      light2.shadow.mapSize.set(2048, 2048);
+      light2.shadow.camera.near = 1;
+      light2.shadow.normalBias = 0.35;
+      light2.shadow.bias = -5e-4;
+      light2.shadow.radius = 3;
+      this.daylight.push(light2);
+      this.scene.add(light2, light2.target);
     }
     this.lightUp();
   }
@@ -54511,9 +54640,9 @@ class View {
     sun.intensity = time.sun;
     overhead.color.copy(time.overheadColor);
     overhead.intensity = time.overhead;
-    for (const light of this.daylight) {
-      light.color.copy(time.windowColor);
-      light.intensity = light.userData.midday * time.window;
+    for (const light2 of this.daylight) {
+      light2.color.copy(time.windowColor);
+      light2.intensity = light2.userData.midday * time.window;
     }
     this.furniture.traverse((o) => {
       if (o instanceof PointLight) o.intensity = time.bulb * o.userData.strength;
